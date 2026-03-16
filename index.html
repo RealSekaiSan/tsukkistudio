@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>TsukkiStudio — сайты для бизнеса по всему Казахстану</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TsukkiStudio — создаём сайты для бизнеса по всему Казахстану. Под ключ: структура, тексты, дизайн и запуск. Спокойный современный подход без пафоса и агрессивного маркетинга.">
+
+  <meta property="og:title" content="TsukkiStudio — сайты для бизнеса по всему Казахстану">
+  <meta property="og:description" content="Создаём сайты для бизнеса по всему Казахстану. Под ключ: структура, тексты, дизайн и запуск. Спокойный современный подход, который вызывает доверие.">
+  <meta property="og:url" content="https://tsukkistudio.kz">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tsukkistudio.kz/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <style>
+    :root {
+      --bg-main: #05070a;
+      --bg-elevated: #0d1016;
+      --bg-soft: #11151d;
+      --accent: #f3c66a;
+      --accent-soft: rgba(243, 198, 106, 0.12);
+      --text-primary: #f5f5f7;
+      --text-secondary: #9da3b3;
+      --text-muted: #6f7687;
+      --border-subtle: #242938;
+      --danger: #ff6b6b;
+      --success: #2ecc71;
+      --shadow-soft: 0 24px 90px rgba(0, 0, 0, 0.65);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+      --transition-mid: 0.22s ease-out;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, #151824 0, #05070a 52%, #020307 100%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    @media (min-width: 1200px) {
+      .page-shell {
+        max-width: 1180px;
+      }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(5, 7, 10, 0.95), rgba(5, 7, 10, 0.78), transparent);
+      border-bottom: 1px solid rgba(36, 41, 56, 0.7);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #f5d68e 0, #f3c66a 32%, #f0ad4e 60%, #e28f4c 100%);
+      box-shadow: 0 0 0 1px rgba(243, 198, 106, 0.4), 0 18px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::before {
+      content: "";
+      position: absolute;
+      inset: 28% 20% auto auto;
+      width: 70%;
+      height: 40%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      filter: blur(1px);
+      mix-blend-mode: screen;
+    }
+
+    .logo-text-main {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .nav a {
+      padding: 6px 8px;
+      border-radius: 999px;
+      transition: color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .nav a:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.02);
+      transform: translateY(-1px);
+    }
+
+    .nav-contact {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(243, 198, 106, 0.4);
+      background: linear-gradient(135deg, rgba(243, 198, 106, 0.08), rgba(243, 198, 106, 0.02));
+      font-size: 12px;
+      color: var(--accent);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.55);
+      transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-contact-link span:last-child {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(243, 198, 106, 0.8);
+    }
+
+    .nav-contact-link:hover {
+      background: linear-gradient(135deg, rgba(243, 198, 106, 0.18), rgba(243, 198, 106, 0.05));
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.75);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding-inline: 16px;
+      }
+      .nav-main {
+        display: none;
+      }
+      .nav-contact-link {
+        padding-inline: 12px;
+      }
+      .logo-text-sub {
+        display: none;
+      }
+    }
+
+    main {
+      padding-top: 32px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: stretch;
+      margin-bottom: 80px;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-left {
+      padding-right: 8px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      background: rgba(17, 21, 29, 0.9);
+      border: 1px solid rgba(243, 198, 106, 0.3);
+      color: var(--text-secondary);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(243, 198, 106, 0.22);
+    }
+
+    .hero-title {
+      font-size: 40px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+    }
+
+    @media (min-width: 960px) {
+      .hero-title {
+        font-size: 48px;
+      }
+    }
+
+    .hero-title span {
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 440px;
+      margin-bottom: 26px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(36, 41, 56, 0.9);
+      background: radial-gradient(circle at top left, rgba(243, 198, 106, 0.05), rgba(17, 21, 29, 0.9));
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(243, 198, 106, 0.8);
+    }
+
+    .hero-cta-card {
+      background: radial-gradient(circle at top right, rgba(243, 198, 106, 0.12) 0, rgba(12, 16, 23, 0.98) 36%, rgba(7, 9, 14, 1) 100%);
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      border: 1px solid rgba(243, 198, 106, 0.32);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .hero-cta-card {
+        padding: 24px 24px 22px;
+      }
+    }
+
+    .hero-cta-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at top left, rgba(243, 198, 106, 0.16), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(72, 117, 255, 0.18), transparent 65%);
+      opacity: 0.65;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .hero-cta-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-cta-title {
+      font-size: 17px;
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+
+    .hero-cta-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .hero-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f3c66a, #f0ad4e);
+      color: #1b1207;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85);
+      transition: transform var(--transition-mid), box-shadow var(--transition-mid), opacity var(--transition-fast), background var(--transition-fast);
+    }
+
+    .btn-primary span:last-child {
+      font-size: 11px;
+      opacity: 0.8;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.95);
+      background: linear-gradient(135deg, #f6d27f, #f0ad4e);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.9);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    section {
+      margin-bottom: 80px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+    }
+
+    .section-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .card-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .card-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(243, 198, 106, 0.06), rgba(13, 16, 22, 0.98));
+      border-radius: var(--radius-md);
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(36, 41, 56, 0.95);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top right, rgba(243, 198, 106, 0.12), transparent 60%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.9);
+      border-color: rgba(243, 198, 106, 0.45);
+      background: radial-gradient(circle at top left, rgba(243, 198, 106, 0.09), rgba(10, 13, 20, 0.98));
+    }
+
+    .card:hover::before {
+      opacity: 0.7;
+    }
+
+    .card-title {
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-tag-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(243, 198, 106, 0.8);
+    }
+
+    .card-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .card-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-list-bullet {
+      margin-top: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(243, 198, 106, 0.7);
+      flex-shrink: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(12, 16, 22, 0.96);
+      border: 1px solid rgba(36, 41, 56, 0.95);
+      color: var(--text-muted);
+    }
+
+    .process-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .process-flow {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(10, 13, 20, 0.98);
+      border: 1px solid rgba(36, 41, 56, 0.95);
+    }
+
+    .process-step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 198, 106, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(243, 198, 106, 0.06);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .process-step-title {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .process-step-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .process-matrix {
+      background: rgba(7, 9, 14, 0.96);
+      border-radius: 20px;
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(36, 41, 56, 0.95);
+      box-shadow: 0 18px 70px rgba(0, 0, 0, 0.8);
+    }
+
+    .process-matrix-title {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .process-matrix-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .process-matrix-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .process-matrix-label {
+      color: var(--text-muted);
+    }
+
+    .process-matrix-value {
+      color: var(--text-secondary);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pricing-card {
+      position: relative;
+      padding: 18px 18px 18px;
+      border-radius: 20px;
+      background: radial-gradient(circle at top left, rgba(243, 198, 106, 0.08), rgba(10, 13, 20, 0.98));
+      border: 1px solid rgba(36, 41, 56, 0.95);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pricing-card.popular {
+      border-color: rgba(243, 198, 106, 0.75);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.96);
+      transform: translateY(-2px);
+    }
+
+    .pricing-popular-badge {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(243, 198, 106, 0.15);
+      border: 1px solid rgba(243, 198, 106, 0.5);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .pricing-name {
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .pricing-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .pricing-price {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .pricing-price span {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .pricing-features li {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 4px;
+      align-items: flex-start;
+    }
+
+    .pricing-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(243, 198, 106, 0.7);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .pricing-meta {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-whatsapp {
+      text-decoration: none;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #03130e;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.95);
+      animation: whatsappPulse 2.4s ease-out infinite;
+    }
+
+    .btn-whatsapp:hover {
+      background: linear-gradient(135deg, #3ee081, #17a289);
+    }
+
+    .link-telegram {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .link-telegram:hover {
+      color: var(--text-primary);
+      opacity: 0.9;
+    }
+
+    @keyframes whatsappPulse {
+      0% {
+        transform: translateY(0);
+        box-shadow: 0 18px 55px rgba(0, 0, 0, 0.95);
+      }
+      40% {
+        transform: translateY(-1px);
+        box-shadow: 0 22px 65px rgba(0, 0, 0, 1);
+      }
+      100% {
+        transform: translateY(0);
+        box-shadow: 0 18px 55px rgba(0, 0, 0, 0.95);
+      }
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .why-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .why-points {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .why-points {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .why-point {
+      padding: 14px 14px 16px;
+      border-radius: 18px;
+      background: rgba(10, 13, 20, 0.96);
+      border: 1px solid rgba(36, 41, 56, 0.95);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .why-point-title {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .why-note {
+      padding: 14px 14px 16px;
+      border-radius: 18px;
+      background: rgba(7, 9, 14, 0.96);
+      border: 1px solid rgba(36, 41, 56, 0.95);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .faq-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      padding: 12px 14px 14px;
+      border-radius: 16px;
+      background: rgba(10, 13, 20, 0.96);
+      border: 1px solid rgba(36, 41, 56, 0.95);
+      font-size: 13px;
+    }
+
+    .faq-q {
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .faq-note {
+      padding: 14px 14px 16px;
+      border-radius: 16px;
+      background: rgba(7, 9, 14, 0.96);
+      border: 1px solid rgba(36, 41, 56, 0.95);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .cta-section {
+      margin-top: 40px;
+      margin-bottom: 80px;
+    }
+
+    .cta-card {
+      border-radius: 24px;
+      padding: 22px 22px 24px;
+      background: radial-gradient(circle at top left, rgba(243, 198, 106, 0.12), rgba(7, 9, 14, 0.98));
+      border: 1px solid rgba(243, 198, 106, 0.45);
+      box-shadow: 0 26px 90px rgba(0, 0, 0, 0.9);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .cta-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .cta-heading {
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+
+    .cta-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .cta-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .cta-contact-link {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(36, 41, 56, 0.95);
+      background: rgba(12, 16, 22, 0.96);
+      color: var(--text-muted);
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .cta-contact-link:hover {
+      border-color: rgba(243, 198, 106, 0.7);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+      background: rgba(10, 14, 20, 0.98);
+    }
+
+    footer {
+      border-top: 1px solid rgba(36, 41, 56, 0.95);
+      padding-top: 20px;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-contact a {
+      color: var(--text-muted);
+    }
+
+    .footer-contact a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 600px) {
+      .page-shell {
+        padding-inline: 16px;
+      }
+      footer {
+        padding-bottom: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-mark" aria-hidden="true"></div>
+        <div>
+          <div class="logo-text-main">TsukkiStudio</div>
+          <div class="logo-text-sub">Сайты для бизнеса в Казахстане</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-main">
+          <a href="#who">Кому подходим</a>
+          <a href="#what">Что делаем</a>
+          <a href="#approach">Подход</a>
+          <a href="#process">Процесс</a>
+          <a href="#team">Команда</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="nav-contact">
+          <a class="nav-contact-link" href="https://wa.me/77079273507" target="_blank" rel="noopener noreferrer">
+            <span>+7 707 927 3507</span>
+            <span>Написать в WhatsApp</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" id="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          <span>Разработка сайтов под ключ</span>
+        </div>
+        <h1 class="hero-title">
+          <span>Сайты для бизнеса</span><br>
+          <span>по Казахстану</span>
+        </h1>
+        <p class="hero-subtitle">
+          Создаём сайты под ключ: структура, тексты, дизайн и запуск.<br>
+          Помогаем понятно представить услуги и получать обращения.
+        </p>
+
+        <div class="hero-tags">
+          <div class="hero-tag">Лендинги под рекламу</div>
+          <div class="hero-tag">Сайты услуг и компаний</div>
+          <div class="hero-tag">Интернет‑проекты с интеграциями</div>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-dot"></span>
+            <span>Работаем по всему Казахстану • запуск от 2 недель</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta-card">
+        <div class="hero-cta-inner">
+          <h2 class="hero-cta-title">Связаться с TsukkiStudio</h2>
+          <p class="hero-cta-subtitle">
+            Напишите нам в мессенджер. Кратко опишите задачу — спокойно ответим, зададим пару уточняющих вопросов и предложим формат работы.
+          </p>
+          <div class="hero-cta-actions">
+            <a class="btn-primary btn-whatsapp" href="https://wa.me/77079273507" target="_blank" rel="noopener noreferrer">
+              <span>Написать в WhatsApp</span>
+            </a>
+            <a class="link-telegram" href="https://t.me/sekaisan" target="_blank" rel="noopener noreferrer">
+              Написать в Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="who">
+      <div class="section-label">Кому подходим</div>
+      <h2 class="section-title">Сайты для бизнеса, которому важно выглядеть профессионально</h2>
+      <p class="section-description">
+        Делаем сайты для бизнеса, которому важно:
+      </p>
+      <ul class="section-description" style="list-style:none; padding-left:0; margin-top:-8px;">
+        <li>— выглядеть профессионально;</li>
+        <li>— понятно объяснять услуги;</li>
+        <li>— получать обращения;</li>
+        <li>— запускаться без лишней сложности.</li>
+      </ul>
+
+      <div class="card-grid-3">
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-dot"></span>
+            <span>Малый и средний бизнес</span>
+          </div>
+          <h3 class="card-title">Компании услуг и локальные бренды</h3>
+          <p class="card-text">
+            Клиники, студии, сервисы, салоны, агентства, локальные бренды и любые компании, которым нужен аккуратный сайт‑витрина.
+          </p>
+          <ul class="card-list">
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Когда текущий сайт устарел и мешает продавать.</span>
+            </li>
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Когда бизнес вырос, а сайт не отражает уровень сервиса.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-dot"></span>
+            <span>Онлайн‑проекты</span>
+          </div>
+          <h3 class="card-title">Онлайн‑школы и образовательные проекты</h3>
+          <p class="card-text">
+            Сайты под запуск и стабильную рекламу, чтобы показать ценность курса и ответить на ключевые вопросы клиентов.
+          </p>
+          <ul class="card-list">
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Когда нужен чистый, структурный лендинг без лишнего шума.</span>
+            </li>
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Когда важно грамотно выстроить аргументацию и программу.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-dot"></span>
+            <span>Проекты посложнее</span>
+          </div>
+          <h3 class="card-title">Сервисы, продукты и проекты с интеграциями</h3>
+          <p class="card-text">
+            Когда помимо сайта нужны личные кабинеты, CRM‑интеграции или нетиповая логика. Мы помогаем собрать всё в понятную структуру.
+          </p>
+          <ul class="card-list">
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Когда важно не потерять простоту интерфейса.</span>
+            </li>
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Когда нужно объяснить сложный продукт простым языком.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="what">
+      <div class="section-label">Что делаем</div>
+      <h2 class="section-title">Собираем сайт как цельный продукт, а не только дизайн</h2>
+      <p class="section-description">
+        Сайт для нас — это не набор экранов. Мы думаем о структуре, логике и том, какое впечатление вы оставляете у посетителя на каждом шаге.
+      </p>
+
+      <div class="card-grid-3">
+        <div class="card">
+          <h3 class="card-title">Структура и логика</h3>
+          <p class="card-text">
+            Начинаем с анализа бизнеса и задач сайта. На этом этапе проектируем архитектуру: какие блоки нужны, в каком порядке, на каких экранах чем встречаем человека.
+          </p>
+          <div class="pill-row">
+            <span class="pill">карта экранов</span>
+            <span class="pill">структура главной</span>
+            <span class="pill">логика навигации</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Тексты, которые можно читать</h3>
+          <p class="card-text">
+            Переводим экспертность и особенности бизнеса в простые, аккуратные формулировки без крика и громких обещаний.
+          </p>
+          <div class="pill-row">
+            <span class="pill">главные смыслы</span>
+            <span class="pill">ответы на возражения</span>
+            <span class="pill">оферы и формулировки</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Дизайн и запуск</h3>
+          <p class="card-text">
+            Делаем тёмный современный интерфейс с воздухом и мягкими тенями. Настраиваем домен, базовую аналитику и удобные точки контакта.
+          </p>
+          <div class="pill-row">
+            <span class="pill">адаптив под мобильные</span>
+            <span class="pill">подключение домена</span>
+            <span class="pill">базовая аналитика</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="section-label">Как мы проектируем сайты</div>
+      <h2 class="section-title">Не показываем выдуманные кейсы. Показываем, как думаем.</h2>
+      <p class="section-description">
+        Вместо красивых картинок и условных цифр — прозрачный подход: с чего начинаем, как принимаем решения и на что смотрим, когда собираем сайт для вашего бизнеса.
+      </p>
+
+      <div class="process-flow">
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="process-step-number">01</div>
+            <div>
+              <div class="process-step-title">Слушаем и фиксируем контекст</div>
+              <div class="process-step-text">
+                Короткий созвон или переписка: чем занимаетесь, кто ваши клиенты, какие каналы уже работают, что хотите получить от сайта. Фиксируем ограничения по срокам и бюджету.
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="process-step-number">02</div>
+            <div>
+              <div class="process-step-title">Собираем структуру и пути пользователя</div>
+              <div class="process-step-text">
+                Прописываем, с каких страниц человек может зайти, что он видит первым, какие шаги проходит перед обращением. На этом же этапе решаем, какие блоки действительно нужны, а какие только загружают.
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="process-step-number">03</div>
+            <div>
+              <div class="process-step-title">Формулируем смыслы и тексты</div>
+              <div class="process-step-text">
+                Переводим ваши формулировки в спокойные и читабельные тексты: объясняем, чем вы отличаетесь, как работает продукт, и отвечаем на ключевые вопросы до того, как человек их задаст.
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="process-step-number">04</div>
+            <div>
+              <div class="process-step-title">Собираем визуал и интерфейс</div>
+              <div class="process-step-text">
+                Дизайним экраны и состояния: от главной до контактных сценариев и состояний интерфейса. Следим за тем, чтобы сайт выглядел спокойно и дорого, без визуального шума.
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="process-step-number">05</div>
+            <div>
+              <div class="process-step-title">Тестируем сценарии и добавляем детали</div>
+              <div class="process-step-text">
+                Проверяем ссылки, контактные сценарии и то, насколько удобно читать сайт с телефона. Исправляем детали до запуска.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="process-matrix">
+          <div class="process-matrix-title">Как выглядит сайт «до» и «после»</div>
+          <div class="process-matrix-grid">
+            <div class="process-matrix-row">
+              <div class="process-matrix-label">До</div>
+              <div class="process-matrix-value">
+                Разрозненные блоки, много текста без структуры, непонятно, куда нажать и что будет дальше.
+              </div>
+            </div>
+            <div class="process-matrix-row">
+              <div class="process-matrix-label">После</div>
+              <div class="process-matrix-value">
+                Чёткая логика: заголовок — что вы делаете, дальше — для кого, как работает, чем отличаетесь и что нужно сделать, чтобы начать.
+              </div>
+            </div>
+            <div class="process-matrix-row">
+              <div class="process-matrix-label">Решения</div>
+              <div class="process-matrix-value">
+                Опираемся на задачи бизнеса, поведение клиентов и здравый смысл, а не на тренды ради трендов.
+              </div>
+            </div>
+            <div class="process-matrix-row">
+              <div class="process-matrix-label">Результат</div>
+              <div class="process-matrix-value">
+                Сайт, который спокойно объясняет, чем вы занимаетесь, и не стыдно отправить партнёрам, клиентам и коллегам.
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-label">Процесс работы</div>
+      <h2 class="section-title">Как мы создаём сайты</h2>
+      <p class="section-description">
+        Без лишних этапов. Спокойно и с понятным результатом.
+      </p>
+
+      <div class="card-grid-3">
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-dot"></span>
+            <span>Шаг 1</span>
+          </div>
+          <h3 class="card-title">Заявка и знакомство</h3>
+          <p class="card-text">
+            Пишете нам в мессенджер или на почту. Мы задаём несколько уточняющих вопросов и оцениваем, как можем помочь.
+          </p>
+          <ul class="card-list">
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Фиксируем задачи и ожидания от сайта.</span>
+            </li>
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Определяем примерный формат и тариф.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-dot"></span>
+            <span>Шаг 2</span>
+          </div>
+          <h3 class="card-title">Согласование и старт</h3>
+          <p class="card-text">
+            Подтверждаем объём работ, сроки и стоимость. После согласования бронируем слот и начинаем проект.
+          </p>
+          <ul class="card-list">
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Отправляем вам понятное описание этапов.</span>
+            </li>
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Договариваемся, как удобнее коммуницировать.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-dot"></span>
+            <span>Шаг 3</span>
+          </div>
+          <h3 class="card-title">Проработка и запуск</h3>
+          <p class="card-text">
+            Двигаемся по этапам: сначала структура, потом тексты, потом визуал и запуск. Показываем промежуточные версии и учитываем важные правки.
+          </p>
+          <ul class="card-list">
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>Перед запуском проверяем ссылки, мобильную версию и ключевые сценарии.</span>
+            </li>
+            <li>
+              <span class="card-list-bullet"></span>
+              <span>После запуска остаёмся на связи по мелким вопросам.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-label">Тарифы</div>
+      <h2 class="section-title">Три уровня под разные задачи и этапы</h2>
+      <p class="section-description">
+        Цены ориентировочны и могут меняться в зависимости от объёма. В любом случае вы заранее понимаете порядок цифр и что в него входит.
+      </p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3 class="pricing-name">START</h3>
+          <div class="pricing-caption">для быстрого запуска и рекламы</div>
+          <div class="pricing-price">от 280 000 ₸ <span>срок — от 2 недель</span></div>
+          <ul class="pricing-features">
+            <li>
+              <span class="pricing-dot"></span>
+              <span>Один лендинг с основной информацией и понятными точками контакта.</span>
+            </li>
+            <li>
+              <span class="pricing-dot"></span>
+              <span>Базовая структура и аккуратные тексты.</span>
+            </li>
+            <li>
+              <span class="pricing-dot"></span>
+              <span>Тёмный современный дизайн с адаптивом.</span>
+            </li>
+          </ul>
+          <div class="pricing-meta">
+            Подходит, когда нужно аккуратно оформить понятное предложение без сложной логики.
+          </div>
+        </div>
+
+        <div class="pricing-card popular">
+          <div class="pricing-popular-badge">Чаще всего выбирают</div>
+          <h3 class="pricing-name">PRO</h3>
+          <div class="pricing-caption">для стабильных обращений</div>
+          <div class="pricing-price">от 420 000 ₸ <span>срок — от 3–4 недель</span></div>
+          <ul class="pricing-features">
+            <li>
+              <span class="pricing-dot"></span>
+              <span>Структура под трафик: главная, дополнительные экраны, блоки под причины и вопросы.</span>
+            </li>
+            <li>
+              <span class="pricing-dot"></span>
+              <span>Проработанные тексты под разные сегменты аудитории.</span>
+            </li>
+            <li>
+              <span class="pricing-dot"></span>
+              <span>Настройка точек контакта и базовой аналитики.</span>
+            </li>
+          </ul>
+          <div class="pricing-meta">
+            Выбор, когда планируете вести трафик и хотите спокойный, понятный сайт под рекламу.
+          </div>
+        </div>
+
+        <div class="pricing-card">
+          <h3 class="pricing-name">MAX</h3>
+          <div class="pricing-caption">для сложных проектов и интеграций</div>
+          <div class="pricing-price">от 650 000 ₸ <span>срок — от 5 недель</span></div>
+          <ul class="pricing-features">
+            <li>
+              <span class="pricing-dot"></span>
+              <span>Многостраничные сайты, личные кабинеты и нестандартные сценарии.</span>
+            </li>
+            <li>
+              <span class="pricing-dot"></span>
+              <span>Проработка пользовательских сценариев и интерфейсов.</span>
+            </li>
+            <li>
+              <span class="pricing-dot"></span>
+              <span>Интеграции с CRM, мессенджерами и сторонними сервисами.</span>
+            </li>
+          </ul>
+          <div class="pricing-meta">
+            Подходит, когда сайт — важная часть продукта, а не просто визитка.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="section-label">Почему с нами спокойно</div>
+      <h2 class="section-title">Не гонимся за хайпом, следим за ощущением бренда</h2>
+      <p class="section-description">
+        Мы не даём обещаний, на которые не можем опереться. Вместо этого — аккуратная работа с содержанием и интерфейсом.
+      </p>
+
+      <div class="why-grid">
+        <div class="why-points">
+          <div class="why-point">
+            <div class="why-point-title">Спокойная коммуникация</div>
+            <p>
+              Мы не торопим вас на решения и не продаём «только сегодня». Объясняем, что и зачем делаем на каждом шаге.
+            </p>
+          </div>
+          <div class="why-point">
+            <div class="why-point-title">Фокус на сути, а не на спецэффектах</div>
+            <p>
+              Можно сделать сайт без кричащих баннеров и анимаций, но при этом понятный и вызывающий доверие. В этом наш приоритет.
+            </p>
+          </div>
+          <div class="why-point">
+            <div class="why-point-title">Думаем про пользователей</div>
+            <p>
+              Смотрим на сайт глазами человека, который открывает его с телефона по ссылке из рекламы или по рекомендации.
+            </p>
+          </div>
+          <div class="why-point">
+            <div class="why-point-title">Работаем с реальными задачами</div>
+            <p>
+              Если сайт вам сейчас не нужен, мы честно это скажем. Если нужен — поможем сформулировать, каким он должен быть.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-note">
+          <p>
+            <strong>TsukkiStudio</strong> — небольшая студия. Это значит, что над вашим проектом не будет бесконечной цепочки людей. Вы общаетесь с теми, кто принимает решения по структуре, текстам и дизайну.
+          </p>
+          <p>
+            Мы работаем с клиентами по всему Казахстану онлайн: созвоны, чат, прозрачные статусы по проекту. И остаёмся на связи после запуска, чтобы сайт не превращался в «сделали и забыли».
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Ответы на вопросы, которые чаще всего задают</h2>
+      <p class="section-description">
+        Если не нашли ответа — просто напишите нам. Спокойно пройдёмся по вашим задачам и подскажем, нужен ли вам сейчас сайт и в каком формате.
+      </p>
+
+      <div class="faq-grid">
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">Сколько времени занимает проект?</div>
+            <div class="faq-a">
+              Всё зависит от объёма и того, насколько быстро мы согласуем этапы. В среднем: от 2 недель для простого лендинга, от 3–4 недель для сайта под рекламу и от 5 недель для сложных проектов.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Нужны ли готовые тексты и материалы?</div>
+            <div class="faq-a">
+              Нет. Можно прийти с черновыми формулировками, презентацией или голосовым рассказом о бизнесе — мы поможем перевести это в структуру и тексты. Если материалы уже есть, адаптируем их под сайт.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Как проходит работа, если мы в другом городе?</div>
+            <div class="faq-a">
+              Вся работа строится онлайн: созвоны, переписка, отправка промежуточных версий. Мы фиксируем ключевые договорённости письменно, чтобы у вас всегда было понимание, что происходит.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Можно ли начать с небольшого объёма?</div>
+            <div class="faq-a">
+              Да. Можно стартовать с одного аккуратного лендинга, проверить гипотезу или канал, а уже потом расширять сайт. На старте поможем выбрать разумный объём под ваш этап.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">С чем вы не работаете?</div>
+            <div class="faq-a">
+              Мы не берёмся за проекты, где от нас ждут агрессивных обещаний и «продавать любой ценой». Наша зона — спокойные, честные сайты для устойчивого бизнеса.
+            </div>
+          </div>
+        </div>
+
+        <aside class="faq-note">
+          <p>
+            Если у вас остались вопросы или ситуация не вписывается в стандартные тарифы, можно просто написать нам в свободной форме:
+          </p>
+          <p>
+            Email: <a href="mailto:tsukistudio@outlook.com">tsukistudio@outlook.com</a><br>
+            WhatsApp: <a href="https://wa.me/77079273507" target="_blank" rel="noopener noreferrer">написать в чат</a><br>
+            Telegram: <a href="https://t.me/sekaisan" target="_blank" rel="noopener noreferrer">@sekaisan</a>
+          </p>
+          <p>
+            Мы спокойно посмотрим на задачу и скажем, чем можем быть полезны.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="section-label">Кто делает проекты</div>
+      <h2 class="section-title">Команда, которая ведёт сайт от идеи до запуска</h2>
+      <p class="section-description">
+        Мы небольшая команда, которая делает сайты под ключ для бизнеса по Казахстану.
+        Берём на себя структуру, тексты, дизайн, разработку и запуск.
+      </p>
+      <div class="card">
+        <p class="card-text">
+          Работаем спокойно, без лишней бюрократии. На связи — те, кто принимает решения по структуре и дизайну,
+          поэтому вы не тратите время на длинные цепочки согласований и можете в любой момент уточнить детали по проекту.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="cta-card">
+        <div>
+          <h2 class="cta-heading">Обсудим ваш проект</h2>
+          <p class="cta-text">
+            Напишите нам в WhatsApp — ответим спокойно и по делу.
+            Обычно отвечаем в течение рабочего дня.
+          </p>
+          <div class="cta-contacts">
+            <a class="btn-primary btn-whatsapp" href="https://wa.me/77079273507" target="_blank" rel="noopener noreferrer">
+              <span>Написать в WhatsApp</span>
+            </a>
+            <a class="cta-contact-link" href="mailto:tsukistudio@outlook.com">
+              <span>tsukistudio@outlook.com</span>
+            </a>
+            <a class="cta-contact-link" href="https://t.me/sekaisan" target="_blank" rel="noopener noreferrer">
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div>
+          TsukkiStudio — сайты для бизнеса по всему Казахстану.
+        </div>
+        <div class="footer-links">
+          <a href="#who">Кому подходим</a>
+          <a href="#what">Что делаем</a>
+          <a href="#approach">Подход</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="privacy.html">Политика конфиденциальности</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span id="year"></span> TsukkiStudio. Все права защищены.</div>
+        <div class="footer-contact">
+          <a href="mailto:tsukistudio@outlook.com">tsukistudio@outlook.com</a>
+          <a href="tel:+77079273507">+7 707 927 35 07</a>
+          <a href="https://wa.me/77079273507" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://t.me/sekaisan" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="#top">Наверх</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+</body>
+</html>
